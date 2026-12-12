@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>Character Forge — Pro Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--panel:#11151d;--panel2:#171d27;--line:#252d3a;--muted:#8b96a8;--text:#eef2f8;--accent:#a78bfa;--accent2:#6ee7d8;--danger:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100vh;display:grid;grid-template-rows:68px 1fr 30px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0e1118;gap:16px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#6ee7d8);display:grid;place-items:center;color:#10131a;font-weight:900;font-family:"Space Grotesk";font-size:17px}.brand strong{font:700 17px "Space Grotesk";letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin-top:1px}.project{display:flex;align-items:center;gap:10px;color:#c8d0dc;font-size:13px}.dot{width:7px;height:7px;background:#6ee7a8;border-radius:50%;box-shadow:0 0 12px #6ee7a8}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#171d27;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:700}.btn:hover{border-color:#68748a;background:#202938}.btn.primary{background:var(--accent);border-color:var(--accent);color:#11131a}.btn.primary:hover{background:#b9a6ff}.workspace{display:grid;grid-template-columns:260px minmax(320px,1fr) 300px;min-height:0}.sidebar{background:var(--panel);overflow:auto;padding:18px 15px;border-right:1px solid var(--line)}.sidebar.right{border-right:0;border-left:1px solid var(--line)}.section-head{font:700 11px "Space Grotesk";text-transform:uppercase;letter-spacing:1.3px;color:#9ca8ba;margin:3px 0 13px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:20px}.tab{padding:9px 4px;border:1px solid var(--line);background:#151b25;border-radius:8px;color:#9aa5b5;font-size:11px}.tab.active{color:#fff;border-color:#7964bd;background:#28213e}.group{padding:14px 0;border-top:1px solid var(--line)}.group:first-of-type{border-top:0}.group-title{font-size:12px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between}.field{margin:12px 0}.field label{display:flex;justify-content:space-between;color:#aab4c3;font-size:11px;margin-bottom:7px}.field output{color:#e5dcff}.field input[type=range]{width:100%;accent-color:var(--accent)}.field select{width:100%;padding:9px;background:#0d121a;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12px}.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid #ffffff25;outline:1px solid transparent}.swatch.active{outline:2px solid var(--accent);outline-offset:2px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.choice{border:1px solid var(--line);background:#151b25;border-radius:8px;padding:9px 5px;text-align:center;color:#aab4c3;font-size:10px}.choice.active{border-color:var(--accent);background:#28213e;color:#fff}.choice .emoji{display:block;font-size:20px;margin-bottom:5px}.stage{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 43%,#252b3b 0,#151a25 38%,#0d1119 78%);overflow:hidden}.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}.stage-top{position:absolute;top:17px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.stage-top>*{pointer-events:auto}.pill{background:#111722c9;border:1px solid #ffffff1c;padding:7px 10px;border-radius:20px;color:#b9c4d4;font-size:10px;backdrop-filter:blur(10px)}.view-tools{display:flex;gap:6px}.iconbtn{width:33px;height:33px;border:1px solid #ffffff20;background:#111722c9;border-radius:8px;color:#dce4ef}.stage-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.stage-bottom>*{pointer-events:auto}.hint{color:#8995a7;font-size:10px}.avatar-name{font:600 16px "Space Grotesk"}.avatar-sub{font-size:10px;color:#9aa6b7;margin-top:3px}.inspector-note{color:#8c98aa;font-size:11px;line-height:1.6;margin-top:14px}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;color:#9aa6b7}.stat b{color:#e8edf5;font-weight:600}.footer{border-top:1px solid var(--line);background:#0e1118;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#697587;font-size:10px}.toast{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#202938;border:1px solid #46536a;padding:10px 15px;border-radius:9px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1}.mobile-menu{display:none}
+@media(max-width:900px){.workspace{grid-template-columns:220px 1fr}.sidebar.right{display:none}.brand{min-width:auto}.project{display:none}}
+@media(max-width:620px){body{overflow:auto}.app{height:100dvh;grid-template-rows:58px 1fr 27px}.topbar{padding:0 11px}.brand strong{font-size:14px}.brand small{font-size:8px}.brand{gap:8px}.logo{width:30px;height:30px}.actions .btn{padding:8px 9px;font-size:10px}.actions .hide-mobile{display:none}.workspace{grid-template-columns:1fr;grid-template-rows:1fr auto;overflow:hidden}.stage{grid-row:1;min-height:0}.sidebar{grid-row:2;border-right:0;border-top:1px solid var(--line);padding:12px 14px;max-height:35vh}.sidebar .tabs{margin-bottom:8px}.sidebar .group{padding:9px 0}.sidebar .field{margin:8px 0}.sidebar .cards{grid-template-columns:repeat(4,1fr)}.sidebar .section-head{margin-bottom:8px}.stage-top{top:10px;left:10px;right:10px}.stage-bottom{bottom:10px;left:12px;right:12px}.hint{display:none}.footer{padding:0 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">CF</div><div><strong>CHARACTER FORGE</strong><small>PRO STUDIO · REALTIME 3D</small></div></div>
+ <div class="project"><span class="dot"></span><span>Untitled Character</span><span style="color:#647084">·</span><span>All changes saved locally</span></div>
+ <div class="actions"><button class="btn hide-mobile" id="reset">Reset</button><button class="btn" id="save">Save project</button><button class="btn primary" id="export">Export GLB</button></div>
+</header>
+<main class="workspace">
+<aside class="sidebar">
+ <div class="section-head">Character editor</div>
+ <div class="tabs"><button class="tab active" data-tab="body">Body</button><button class="tab" data-tab="face">Face</button><button class="tab" data-tab="style">Style</button></div>
+ <div id="controls">
+  <div class="group"><div class="group-title">Appearance <span>✦</span></div>
+   <div class="field"><label>Skin tone</label><div class="swatches" id="skin"></div></div>
+   <div class="field"><label>Body type <output id="bodyOut">Athletic</output></label><select id="bodyType"><option>Athletic</option><option>Average</option><option>Lean</option><option>Broad</option></select></div>
+   <div class="field"><label>Height <output id="heightOut">100%</output></label><input id="height" type="range" min="85" max="115" value="100"></div>
+   <div class="field"><label>Build <output id="buildOut">50%</output></label><input id="build" type="range" min="25" max="85" value="50"></div>
+  </div>
+  <div class="group"><div class="group-title">Outfit</div><div class="cards" id="outfits"><button class="choice active" data-outfit="casual"><span class="emoji">👕</span>Casual</button><button class="choice" data-outfit="formal"><span class="emoji">🤵</span>Formal</button><button class="choice" data-outfit="sport"><span class="emoji">🏃</span>Sport</button></div></div>
+  <div class="group"><div class="group-title">Clothing color</div><div class="swatches" id="clothes"></div></div>
+ </div>
+</aside>
+<section class="stage">
+ <canvas id="scene"></canvas>
+ <div class="stage-top"><span class="pill">● LIVE VIEWPORT <span style="color:#6ee7d8">· REALTIME</span></span><div class="view-tools"><button class="iconbtn" id="rotate" title="Toggle rotation">↻</button><button class="iconbtn" id="zoomIn" title="Zoom in">＋</button><button class="iconbtn" id="zoomOut" title="Zoom out">－</button></div></div>
+ <div class="stage-bottom"><div><div class="avatar-name">Character 001</div><div class="avatar-sub">HUMAN · REALISTIC PROPORTIONS</div></div><div class="hint">Drag to rotate · Scroll to zoom</div></div>
+ <div class="toast" id="toast"></div>
+</section>
+<aside class="sidebar right">
+ <div class="section-head">Character inspector</div>
+ <div class="group"><div class="group-title">Scene details</div><div class="stat"><span>Model type</span><b>Procedural Human</b></div><div class="stat"><span>Render mode</span><b>Realtime</b></div><div class="stat"><span>Pose</span><b>Neutral / A-pose</b></div><div class="stat"><span>Format</span><b>GLB / JSON</b></div></div>
+ <div class="group"><div class="group-title">Quick actions</div><button class="btn" style="width:100%;margin-bottom:8px" id="screenshot">Capture preview</button><button class="btn" style="width:100%" id="load">Load saved project</button></div>
+ <p class="inspector-note">Character Forge is a free, browser-based creative tool. Your project settings stay on this device unless you export them.</p>
+</aside>
+</main>
+<footer class="footer"><span>CHARACTER FORGE PRO · BUILD 2.0</span><span>FREE · OPEN-SOURCE FRIENDLY · NO ADS</span></footer>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFExporter } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/exporters/GLTFExporter.js';
+const canvas=document.querySelector('#scene'), stage=document.querySelector('.stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.1,7.8);
+scene.add(new THREE.HemisphereLight(0xdce7ff,0x34303c,2));
+const key=new THREE.DirectionalLight(0xffe4cf,3.2);key.position.set(-3,6,5);key.castShadow=true;scene.add(key);
+const fill=new THREE.DirectionalLight(0x9cafff,1.6);fill.position.set(4,3,-3);scene.add(fill);
+const rim=new THREE.PointLight(0x8c78ff,22,10);rim.position.set(0,3,-3);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.MeshStandardMaterial({color:0x242a37,roughness:.85,metalness:.1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(6,24,0x596078,0x303747);grid.position.y=-.025;scene.add(grid);
+const root=new THREE.Group();scene.add(root);
+const mat=(color,rough=.72,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+let skinMat=mat('#c88e6a'),shirtMat=mat('#6e63a8'),pantsMat=mat('#293548'),hairMat=mat('#29232a',.9);
+const dark=mat('#211d20'),shoeMat=mat('#20232c'),eyeMat=mat('#30221e',.3);
+function ell(parent,name,pos,scale,material){let m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,name,a,b,r1,r2,material){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));let m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),24),material);m.name=name;m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
+function build(){
+ while(root.children.length)root.remove(root.children[0]);
+ const h=Number(document.querySelector('#height').value)/100,buildv=Number(document.querySelector('#build').value)/50;
+ root.scale.set(1,h,1);
+ // Body, head and neck
+ ell(root,'Torso',[0,2.45,0],[.48*buildv,.72,.25],shirtMat);
+ ell(root,'Pelvis',[0,1.78,0],[.36*buildv,.27,.23],pantsMat);
+ cyl(root,'Neck',[0,3.03,0],[0,3.28,0],.12,.12,skinMat);
+ ell(root,'Head',[0,3.62,0],[.31,.42,.29],skinMat);
+ // ears
+ ell(root,'Left ear',[-.32,3.62,0],[.07,.12,.07],skinMat);ell(root,'Right ear',[.32,3.62,0],[.07,.12,.07],skinMat);
+ // facial structure, eyes and nose
+ ell(root,'Nose',[0,3.58,.285],[.055,.10,.07],skinMat);
+ for(const s of [-1,1]){ell(root,'Eye',[s*.115,3.68,.255],[.045,.035,.025],eyeMat);ell(root,'Brow',[s*.115,3.75,.25],[.075,.018,.025],hairMat)}
+ ell(root,'Mouth',[0,3.45,.278],[.075,.018,.018],mat('#794b49'));
+ // hair cap
+ ell(root,'Hair',[0,3.94,-.015],[.315,.17,.29],hairMat);
+ // arms
+ for(const s of [-1,1]){
+  ell(root,'Shoulder',[s*.52,2.83,0],[.19,.2,.2],shirtMat);
+  cyl(root,'Upper arm',[s*.55,2.78,0],[s*.68,2.05,.01],.14,.105,shirtMat);
+  ell(root,'Elbow',[s*.68,2.05,.01],[.11,.12,.11],skinMat);
+  cyl(root,'Forearm',[s*.68,2.04,.01],[s*.72,1.35,.06],.105,.075,skinMat);
+  ell(root,'Hand',[s*.72,1.25,.07],[.09,.14,.07],skinMat);
+  // legs
+  ell(root,'Hip',[s*.19,1.72,0],[.2,.22,.2],pantsMat);
+  cyl(root,'Thigh',[s*.19,1.65,0],[s*.22,.92,0],.19,.13,pantsMat);
+  ell(root,'Knee',[s*.22,.91,0],[.13,.14,.14],pantsMat);
+  cyl(root,'Shin',[s*.22,.88,0],[s*.23,.22,.02],.12,.085,pantsMat);
+  ell(root,'Shoe',[s*.23,.13,.12],[.14,.12,.25],shoeMat);
+ }
+ // clothing detail
+ if(outfit==='formal'){const lapel=mat('#cfd5df');ell(root,'Tie',[0,2.67,.25],[.055,.28,.035],mat('#a54f5f'));ell(root,'Collar',[0,2.98,.2],[.18,.08,.08],lapel)}
+ if(outfit==='sport'){for(const s of [-1,1])ell(root,'Stripe',[s*.31,2.48,.23],[.035,.42,.02],mat('#d8e4f3'))}
+}
+let outfit='casual';build();
+let dragging=false,lastX=0,autoRotate=false,zoom=7.8;
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(dragging){root.rotation.y+=(e.clientX-lastX)*.009;lastX=e.clientX}});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{zoom=Math.max(4.6,Math.min(11,zoom+e.deltaY*.006));camera.position.z=zoom});
+document.querySelector('#rotate').onclick=()=>{autoRotate=!autoRotate;toast(autoRotate?'Auto rotation on':'Auto rotation off')};
+document.querySelector('#zoomIn').onclick=()=>{zoom=Math.max(4.6,zoom-.5);camera.position.z=zoom};
+document.querySelector('#zoomOut').onclick=()=>{zoom=Math.min(11,zoom+.5);camera.position.z=zoom};
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
+function animate(){requestAnimationFrame(animate);if(autoRotate&&!dragging)root.rotation.y+=.004;renderer.render(scene,camera)}animate();
+function toast(msg){let t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+const skins=['#f4d1b1','#e8b58f','#c88e6a','#a66d4e','#754a36','#4b3028'];
+const clothes=['#6e63a8','#263c5a','#355b50','#9b594f','#c3a36b','#343943','#e5e5e5'];
+function swatches(id,colors,apply){let el=document.querySelector(id);colors.forEach((c,i)=>{let b=document.createElement('button');b.className='swatch'+(!i?' active':'');b.style.background=c;b.title=c;b.onclick=()=>{el.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');apply(c)};el.append(b)})}
+swatches('#skin',skins,c=>{skinMat.color.set(c);build()});swatches('#clothes',clothes,c=>{shirtMat.color.set(c);build()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');let tab=t.dataset.tab;toast(tab==='body'?'Body controls selected':tab==='face'?'Face controls selected':'Style controls selected')});
+['height','build'].forEach(id=>document.querySelector('#'+id).oninput=e=>{document.querySelector('#'+id+'Out').textContent=e.target.value+(id==='height'?'%':'%');build()});
+document.querySelector('#bodyType').onchange=e=>{let v=e.target.value;document.querySelector('#bodyOut').textContent=v;document.querySelector('#build').value=({Athletic:50,Average:45,Lean:32,Broad:72})[v];document.querySelector('#buildOut').textContent=document.querySelector('#build').value+'%';build()};
+document.querySelectorAll('[data-outfit]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-outfit]').forEach(x=>x.classList.remove('active'));b.classList.add('active');outfit=b.dataset.outfit;build()});
+function state(){return {height:document.querySelector('#height').value,build:document.querySelector('#build').value,skin:skinMat.color.getStyle(),clothes:shirtMat.color.getStyle(),outfit,bodyType:document.querySelector('#bodyType').value}}
+function applyState(s){if(!s)return;document.querySelector('#height').value=s.height||100;document.querySelector('#build').value=s.build||50;document.querySelector('#heightOut').textContent=document.querySelector('#height').value+'%';document.querySelector('#buildOut').textContent=document.querySelector('#build').value+'%';if(s.skin)skinMat.color.set(s.skin);if(s.clothes)shirtMat.color.set(s.clothes);outfit=s.outfit||'casual';document.querySelector('#bodyType').value=s.bodyType||'Athletic';document.querySelector('#bodyOut').textContent=document.querySelector('#bodyType').value;document.querySelectorAll('[data-outfit]').forEach(b=>b.classList.toggle('active',b.dataset.outfit===outfit));build()}
+document.querySelector('#save').onclick=()=>{localStorage.setItem('cf-pro-project',JSON.stringify(state()));toast('Project saved on this device')};
+document.querySelector('#load').onclick=()=>{let s=localStorage.getItem('cf-pro-project');if(s){applyState(JSON.parse(s));toast('Project loaded')}else toast('No saved project found')};
+document.querySelector('#reset').onclick=()=>{applyState({height:100,build:50,skin:skins[2],clothes:clothes[0],outfit:'casual',bodyType:'Athletic'});root.rotation.y=0;toast('Character reset')};
+document.querySelector('#export').onclick=()=>{const exporter=new GLTFExporter();exporter.parse(root,result=>{const blob=new Blob([result],{type:'model/gltf-binary'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='character-forge.glb';a.click();URL.revokeObjectURL(a.href);toast('GLB export created')},{binary:true})};
+document.querySelector('#screenshot').onclick=()=>{const a=document.createElement('a');a.download='character-preview.png';a.href=renderer.domElement.toDataURL('image/png');a.click();toast('Preview captured')};
+</script>
+</body></html>
